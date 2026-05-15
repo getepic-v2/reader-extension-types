@@ -1,0 +1,22 @@
+{
+  "name": "@getepic-v2/reader-extension-types",
+  "version": "1.0.0",
+  "description": "TypeScript type definitions for the Epic Reader Extension API",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts"
+    }
+  },
+  "files": [
+    "src/index.ts"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/getepic-v2/reader-extension-types.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "license": "MIT"
+}
