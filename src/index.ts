@@ -16,6 +16,36 @@ export interface BookData {
   [key: string]: unknown
 }
 
+// --- Word Timing Data ---
+
+export interface WordBBox {
+  x1: number
+  y1: number
+  x2: number
+  y2: number
+  width: number
+  height: number
+}
+
+export interface WordTimingEntry {
+  text: string
+  index: number
+  time: number
+  duration: number
+  bbox: WordBBox
+  coords: [number, number, number, number]
+  th_index: number
+  parsed: boolean
+  merged: boolean
+}
+
+export interface WordTimingData {
+  word_data: WordTimingEntry[]
+  word_errors?: unknown
+  doc_errors?: unknown
+  char_errors?: unknown
+}
+
 // --- Extension Context API ---
 
 export interface ExtensionContext {
@@ -32,6 +62,8 @@ export interface ExtensionContext {
     getCurrentPage(): number
     getLabsData(): unknown
     getFlipBookRect(): { x: number; y: number; width: number; height: number } | null
+    getPageAudioUrl(pageIndex: number): string
+    getWordTimingData(pageIndex: number): Promise<WordTimingData | null>
   }
   commands: {
     execute(command: string, payload?: unknown): void
