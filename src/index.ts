@@ -46,6 +46,24 @@ export interface WordTimingData {
   char_errors?: unknown
 }
 
+// --- Delegation API ---
+
+export type DelegationId = 'rtm-playback'
+
+export interface RtmPlaybackState {
+  playing: boolean
+}
+
+export interface DelegationConfig<S extends object = Record<string, unknown>> {
+  state: S
+  onToggle: () => void
+}
+
+export interface DelegationRegistration<S extends object = Record<string, unknown>> {
+  release: () => void
+  setState: (newState: Partial<S>) => void
+}
+
 // --- Extension Context API ---
 
 export interface ExtensionContext {
@@ -64,12 +82,18 @@ export interface ExtensionContext {
     getFlipBookRect(): { x: number; y: number; width: number; height: number } | null
     getPageAudioUrl(pageIndex: number): string
     getWordTimingData(pageIndex: number): Promise<WordTimingData | null>
+    getRtmVolume(): number
+    getRtmSpeed(): number
+    getRtmHighlight(): boolean
   }
   commands: {
     execute(command: string, payload?: unknown): void
   }
   events: {
     on(eventName: string, callback: (payload?: unknown) => void): () => void
+  }
+  delegations: {
+    takeOver<S extends object = Record<string, unknown>>(id: DelegationId, config: DelegationConfig<S>): DelegationRegistration<S>
   }
 }
 
