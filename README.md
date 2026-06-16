@@ -39,3 +39,8 @@ const extension: Extension = {
 | `ExtensionContext` | The context object passed to `activate()` |
 | `Extension` | Extension interface with `activate()` method |
 | `BookData` | Book metadata returned by `context.data.getBookData()` |
+| `PageChangePayload` | Payload of the `pageChange` event (`pageIndex`, `source`, `direction`) |
+| `PageChangeSource` | Union type for page turn source: `'arrow' \| 'slider' \| 'rtm' \| 'programmatic'` |
+| `WordTimingData` | Word timing data returned by `context.data.getWordTimingData()` |
+| `DelegationRegistration` | Return value of `context.delegations.takeOver()` |
+| `RtmPlaybackState` | State object for the RTM playback delegation |

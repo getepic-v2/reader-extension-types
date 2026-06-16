@@ -46,6 +46,16 @@ export interface WordTimingData {
   char_errors?: unknown
 }
 
+// --- Page Change Event ---
+
+export type PageChangeSource = 'arrow' | 'slider' | 'rtm' | 'programmatic'
+
+export interface PageChangePayload {
+  pageIndex: number
+  source: PageChangeSource
+  direction: 1 | -1 | 0
+}
+
 // --- Delegation API ---
 
 export type DelegationId = 'rtm-playback'
