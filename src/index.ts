@@ -114,3 +114,11 @@ export interface Extension {
     context: ExtensionContext,
   ): void | (() => void) | { deactivate?: () => void }
 }
+
+// --- Interactive Book Extension Types ---
+
+export {
+  InteractiveBookData,
+  InteractiveBookContext,
+  InteractiveExtension,
+} from './interactive'
