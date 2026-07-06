@@ -74,6 +74,19 @@ export interface DelegationRegistration<S extends object = Record<string, unknow
   setState: (newState: Partial<S>) => void
 }
 
+// --- Global State (data persistence) ---
+
+export interface ExtensionGlobalState {
+  save(data: object): Promise<void>
+  load(): Promise<object | null>
+}
+
+// --- User info ---
+
+export interface ExtensionUser {
+  isParent(): boolean
+}
+
 // --- Extension Context API ---
 
 export interface ExtensionContext {
@@ -87,6 +100,7 @@ export interface ExtensionContext {
   data: {
     getBookId(): number | undefined
     getBookData(): BookData
+    getBookCoverUrl(): string
     getCurrentPage(): number
     getLabsData(): unknown
     getFlipBookRect(): { x: number; y: number; width: number; height: number } | null
@@ -105,6 +119,8 @@ export interface ExtensionContext {
   delegations: {
     takeOver<S extends object = Record<string, unknown>>(id: DelegationId, config: DelegationConfig<S>): DelegationRegistration<S>
   }
+  globalState: ExtensionGlobalState
+  user: ExtensionUser
 }
 
 // --- Extension Interface ---
