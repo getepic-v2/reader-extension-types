@@ -104,11 +104,13 @@ export interface ExtensionContext {
     getCurrentPage(): number
     getLabsData(): unknown
     getFlipBookRect(): { x: number; y: number; width: number; height: number } | null
+    getDrawerRect(): { width: number; height: number } | null
     getPageAudioUrl(pageIndex: number): string
     getWordTimingData(pageIndex: number): Promise<WordTimingData | null>
     getRtmVolume(): number
     getRtmSpeed(): number
     getRtmHighlight(): boolean
+    getRtmPlaying(): boolean
   }
   commands: {
     execute(command: string, payload?: unknown): void
